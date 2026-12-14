@@ -83,7 +83,7 @@
 }
 
 @theme inline {
-  --font-sans: 'Cairo', 'Geist', sans-serif;
+  --font-sans: 'Tajawal', 'Cairo', 'Segoe UI', 'Tahoma', sans-serif;
   --font-mono: 'Geist Mono', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);

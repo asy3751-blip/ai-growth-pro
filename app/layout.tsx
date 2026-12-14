@@ -1,19 +1,16 @@
 import type { Metadata, Viewport } from 'next'
-import { Cairo } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
 import { ServiceWorkerRegister } from '@/components/service-worker-register'
 import './globals.css'
-
-const cairo = Cairo({ 
-  subsets: ['arabic', 'latin'],
-  variable: '--font-cairo'
-})
 
 export const metadata: Metadata = {
   title: 'AI Growth Pro',
   description: 'منصة شاملة لنمو الأعمال على إنستغرام مع أدوات ذكاء اصطناعي متعددة',
   generator: 'v0.app',
   manifest: '/manifest.json',
+  icons: {
+    icon: '/icon.svg',
+    apple: '/icons/icon-512x512.jpg',
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -40,9 +37,8 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icons/icon-512x512.jpg" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
       </head>
-      <body className={`${cairo.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         {children}
-        <Analytics />
         <ServiceWorkerRegister />
       </body>
     </html>
